@@ -3,9 +3,6 @@
   "user_packages": [
     "nodejs",
     "npm",
-    "pipewire",
-    "pipewire-pulse",
-    "wireplumber",
     "libspa-0.2-modules",
     "alsa-utils",
     "libpulse0",
