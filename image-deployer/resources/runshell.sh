@@ -1,3 +1,4 @@
 #!/bin/bash
 
-electron /imagedeployer --ozone-platform=wayland --enable-features=UseOzonePlatform --no-sandbox
+weston-terminal
+# electron /imagedeployer --ozone-platform=wayland --enable-features=UseOzonePlatform --no-sandbox
