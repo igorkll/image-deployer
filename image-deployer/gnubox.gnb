@@ -1,4 +1,9 @@
 {
+  "gnubox_version": [
+    1,
+    3,
+    4
+  ],
   "distro": "debian",
   "user_packages": [
     "nodejs",
@@ -32,8 +37,8 @@
   "HandleSuspendKey": "ignore",
   "HandleHibernateKey": "ignore",
   "HandleLidSwitch": "ignore",
-  "boot_quiet": true,
-  "boot_splash": true,
+  "boot_quiet": false,
+  "boot_splash": false,
   "dont_show_splash_on_poweroff": true,
   "splash_bg": "0, 0, 0",
   "splash_mode": "contain",
