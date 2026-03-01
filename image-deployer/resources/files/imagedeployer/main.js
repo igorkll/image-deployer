@@ -1,12 +1,14 @@
 const { app, BrowserWindow, globalShortcut, ipcMain } = require('electron');
 const path = require('path');
 
+const debug = true;
+
 function createWindow () {
   const win = new BrowserWindow({
-    frame: false,
-    fullscreen: true,
+    frame: debug,
+    fullscreen: !debug,
     webPreferences: {
-      devTools: false,
+      devTools: debug,
       nodeIntegration: true,
       contextIsolation: false
     }
@@ -15,6 +17,10 @@ function createWindow () {
   globalShortcut.register('F11', () => {});
 
   win.loadFile(path.join(__dirname, 'main.html'));
+
+  if (debug) {
+    win.openDevTools();
+  }
 }
 
 ipcMain.on('quit-app', () => {
