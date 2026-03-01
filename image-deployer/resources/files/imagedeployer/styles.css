@@ -137,3 +137,7 @@ main {
     border: thick double #cec432;
 }
 
+.progress {
+    height: 40px;
+    background-color: #000000;
+}

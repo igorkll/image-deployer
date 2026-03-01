@@ -41,7 +41,10 @@ refreshImagesList()
 refreshDisksList()
 
 deploy.addEventListener("click", event => {
-    console.log("TES")
+    const imagefile = selectedImage.value
+    const disk = selectedDisk.value
+    console.log(imagefile);
+    console.log(disk);
 })
 
 }
