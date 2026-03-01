@@ -12,6 +12,7 @@ function setSelectList(selectObject, options, values) {
 
     options.forEach((item, index) => {
         const option = document.createElement("option")
+        console.log(values)
         option.value = values[index]
         option.textContent = item
         selectObject.appendChild(option)
@@ -20,20 +21,20 @@ function setSelectList(selectObject, options, values) {
 
 function refreshImagesList() {
     const dir = "/data"
-    const files = fs.readdirSync()
-    const paths = []
+    const files = fs.readdirSync(dir)
     const names = []
+    const paths = []
 
     for (const name of files) {
+        names.push(path.basename(name, path.extname(name)))
         paths.push(path.join(dir, name))
-        names.push(path.extname(name))
     }
 
     setSelectList(selectedImage, names, paths)
 }
 
 function refreshDisksList() {
-    setSelectList(selectedDisk, ["asd 1", "asd 2"])
+    setSelectList(selectedDisk, ["asd 1", "asd 2"], ["asd 1", "asd 2"])
 }
 
 refreshImagesList()
