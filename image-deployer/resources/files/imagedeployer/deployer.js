@@ -19,12 +19,17 @@ function setSelectList(selectObject, options, values) {
 }
 
 function refreshImagesList() {
-    const files = fs.readdirSync("/data")
+    const dir = "/data"
+    const files = fs.readdirSync()
+    const paths = []
     const names = []
 
-    for ()
+    for (const name of files) {
+        paths.push(path.join(dir, name))
+        names.push(path.extname(name))
+    }
 
-    setSelectList(selectedImage, names, files)
+    setSelectList(selectedImage, names, paths)
 }
 
 function refreshDisksList() {
