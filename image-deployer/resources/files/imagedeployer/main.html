@@ -3,39 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="fancy.css">
 </head>
 <body>
     <main>
-        <h1>image deployer</h1>
-        <img src="/usr/share/plymouth/themes/bootlogo/logo.png"></img>
-        </br>
-        </br>
-        <button onclick="execSync('shutdown --no-wall -r now')">reboot device</button>
-        </br>
-        </br>
-        <button onclick="execSync('shutdown --no-wall now')">shutdown device</button>
-        </br>
-        </br>
-        <button onclick="ipcRenderer.send('quit-app');">close application</button>
-        </br>
-        </br>
-        <button onclick="exec('weston-terminal')">open terminal</button>
-
-        <script>
-            const { execSync, exec } = require('child_process');
-            const { ipcRenderer } = require('electron');
-
-            function updateTime() {
-                const now = new Date();
-                const hours = String(now.getHours()).padStart(2, '0');
-                const minutes = String(now.getMinutes()).padStart(2, '0');
-                const seconds = String(now.getSeconds()).padStart(2, '0');
-                document.getElementById('time').textContent = `${hours}:${minutes}:${seconds}`;
-            }
-        
-            updateTime();
-            setInterval(updateTime, 1000);
-      </script>
+        <div class="titlebar fancy">
+            <div class="titleimg">
+                <div class="size-normalizer">
+                    <img src="/usr/share/plymouth/themes/bootlogo/logo.png"></img>
+                </div>
+            </div>
+            <div>
+                image deployer
+            <div>
+        </div>
     </main>
 </body>
 </html>

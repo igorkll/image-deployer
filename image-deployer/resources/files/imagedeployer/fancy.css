@@ -1,0 +1,28 @@
+@keyframes shine {
+    to {
+        background-position: -200% center;
+    }
+}
+
+.fancy {
+    background: linear-gradient(
+        90deg,
+        red,
+        orange,
+        yellow,
+        green,
+        cyan,
+        blue,
+        violet,
+        red
+    );
+
+    background-size: 200% auto;
+    animation: shine 10s linear infinite;
+}
+
+.fancytext {
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+}
