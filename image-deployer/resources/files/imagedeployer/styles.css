@@ -139,5 +139,14 @@ main {
 
 .progress {
     height: 40px;
-    background-color: #000000;
+    background-color: #015ebb;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: stretch;
+}
+
+.progressfill {
+    background-color: #52c60b;
 }

@@ -6,6 +6,7 @@ const path = require('path')
 let selectedImage = document.getElementById("selectedImage")
 let selectedDisk = document.getElementById("selectedDisk")
 let deploy = document.getElementById("deploy")
+let progress = document.getElementById("progress")
 
 function setSelectList(selectObject, options, values) {
     selectObject.innerHTML = ""
@@ -37,6 +38,10 @@ function refreshDisksList() {
     setSelectList(selectedDisk, ["asd 1", "asd 2"], ["asd 1", "asd 2"])
 }
 
+function setProgress(value) {
+    progress.style.width = value + '%'
+}
+
 refreshImagesList()
 refreshDisksList()
 
@@ -45,6 +50,8 @@ deploy.addEventListener("click", event => {
     const disk = selectedDisk.value
     console.log(imagefile);
     console.log(disk);
+
+    setProgress(25)
 })
 
 }
