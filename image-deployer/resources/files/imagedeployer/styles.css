@@ -121,6 +121,10 @@ main {
 
     border: thick double #32a1ce;
     text-align: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 @media (hover: hover) and (pointer: fine) {
