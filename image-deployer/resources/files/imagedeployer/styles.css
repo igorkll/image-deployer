@@ -123,8 +123,10 @@ main {
     text-align: center;
 }
 
-.deployer-button:hover {
-    border: thick double #32ce4c;
+@media (hover: hover) and (pointer: fine) {
+    .deployer-button:hover {
+        border: thick double #32ce4c;
+    }
 }
 
 .deployer-button:active {
