@@ -1,22 +1,30 @@
 {
 
+const fs = require('fs')
+const path = require('path')
+
 let selectedImage = document.getElementById("selectedImage")
 let selectedDisk = document.getElementById("selectedDisk")
 let deploy = document.getElementById("deploy")
 
-function setSelectList(selectObject, options) {
+function setSelectList(selectObject, options, values) {
     selectObject.innerHTML = ""
 
-    options.forEach(item => {
+    options.forEach((item, index) => {
         const option = document.createElement("option")
-        option.value = item
+        option.value = values[index]
         option.textContent = item
         selectObject.appendChild(option)
     })
 }
 
 function refreshImagesList() {
-    setSelectList(selectedImage, ["test 1", "test 2"])
+    const files = fs.readdirSync("/data")
+    const names = []
+
+    for ()
+
+    setSelectList(selectedImage, names, files)
 }
 
 function refreshDisksList() {
