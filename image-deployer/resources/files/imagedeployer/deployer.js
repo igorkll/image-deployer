@@ -2,6 +2,15 @@
 
 const fs = require('fs')
 const path = require('path')
+const { execSync } = require('child_process')
+
+const globalNodeModules = execSync('npm root -g').toString().trim()
+
+function globalRequire(name) {
+    return require(path.join(globalNodeModules, name))
+}
+
+const drivelist = globalRequire('drivelist')
 
 let selectedImage = document.getElementById("selectedImage")
 let selectedDisk = document.getElementById("selectedDisk")
@@ -38,6 +47,22 @@ function refreshDisksList() {
     setSelectList(selectedDisk, ["asd 1", "asd 2"], ["asd 1", "asd 2"])
 }
 
+async function listDisks() {
+    const drives = await drivelist.list();
+
+    const names = [];
+    const paths = [];
+
+    drives.forEach(d => {
+        if (!d.isVirtual && !d.isSystem) {
+            names.push(d.description);
+            paths.push(d.device);
+        }
+    });
+
+    return { names, paths };
+}
+
 function setProgress(value) {
     progress.style.width = value + '%'
 }
@@ -50,6 +75,9 @@ deploy.addEventListener("click", event => {
     const disk = selectedDisk.value
     console.log(imagefile);
     console.log(disk);
+    listDisks().then((drives) => {
+        console.log(drives);
+    });
 
     setProgress(25)
 })
