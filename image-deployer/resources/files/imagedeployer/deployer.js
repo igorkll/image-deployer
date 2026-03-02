@@ -49,26 +49,26 @@ function refreshImagesList() {
 function refreshDisksList() {
     listDisks().then((drives) => {
         setSelectList(selectedDisk, drives[0], drives[1])
-    });
+    })
     
 }
 
 async function listDisks() {
-    const drives = await drivelist.list();
+    const drives = await drivelist.list()
 
-    const names = [];
-    const paths = [];
+    const names = []
+    const paths = []
 
     drives.forEach(d => {
         const isRoot = d.mountpoints.some(m => m.path == "/")
 
         if (!d.isVirtual && !isRoot) {
-            names.push(d.description);
-            paths.push(d.device);
+            names.push(d.description)
+            paths.push(d.device)
         }
-    });
+    })
 
-    return [ names, paths ];
+    return [ names, paths ]
 }
 
 function setProgress(value) {
@@ -83,8 +83,8 @@ function setProgress(value) {
 refreshImagesList()
 refreshDisksList()
 
-function deployImage(imagePath, devicePath, onProgress, onError) {
-    const totalSize = fs.statSync(imagePath).size;
+function deployImage(imagePath, devicePath, onProgress, onStatus) {
+    const totalSize = fs.statSync(imagePath).size
 
     const dd = spawn("dd", [
         `if=${imagePath}`,
@@ -92,29 +92,38 @@ function deployImage(imagePath, devicePath, onProgress, onError) {
         "bs=4M",
         "status=progress",
         "conv=fsync"
-    ]);
+    ], {
+        env: {
+            ...process.env,
+            LC_ALL: "C"
+        }
+    })
 
     dd.stderr.on("data", data => {
-        const str = data.toString();
+        const str = data.toString()
+        const match = str.match(/(\d+)\s+bytes/)
 
-        const match = str.match(/(\d+)\s+bytes/);
         if (match) {
-            const written = parseInt(match[1], 10);
-            const progress = Math.min(written / totalSize, 1);
-            onProgress(progress);
+            console.log(match)
+            const written = parseInt(match[1], 10)
+            const progress = Math.min(written / totalSize, 1)
+            let value = progress * 100
+            if (value < 1) value = 1
+            onProgress(Math.floor(value))
         }
-    });
+    })
 
     dd.on("close", code => {
-        let err = "dd failed with code: " + code
         if (code !== 0) {
+            let err = "dd failed with code: " + code
             console.log(err)
             onProgress(0)
-            onError(err)
+            onStatus(err)
         } else {
             onProgress(0)
+            onStatus("The image has been successfully written")
         }
-    });
+    })
 }
 
 function showMessage(msgtext) {
@@ -126,11 +135,12 @@ function showMessage(msgtext) {
 deploy.addEventListener("click", event => {
     const imagefile = selectedImage.value
     const disk = selectedDisk.value
-    deployImage(imagefile, disk, setProgress, showMessage)
+    setProgress(1)
+    deployImage(imagefile, "/home/bananapen/Документы/ttt", setProgress, showMessage)
 })
 
 messageClose.addEventListener("click", event => {
-    message.style.display = 'none';
+    message.style.display = 'none'
     document.documentElement.classList.remove("lock-controls")
 })
 
