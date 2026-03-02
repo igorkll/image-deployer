@@ -16,6 +16,8 @@ let selectedImage = document.getElementById("selectedImage")
 let selectedDisk = document.getElementById("selectedDisk")
 let deploy = document.getElementById("deploy")
 let progress = document.getElementById("progress")
+let message = document.getElementById("message")
+let messageClose = document.getElementById("message-close")
 
 function setSelectList(selectObject, options, values) {
     selectObject.innerHTML = ""
@@ -116,7 +118,13 @@ deploy.addEventListener("click", event => {
     const disk = selectedDisk.value
     deployImage(imagefile, disk, value => {
         setProgress(value)
+    }, message => {
+        
     })
+})
+
+messageClose.addEventListener("click", event => {
+    message.style.display = 'none';
 })
 
 }
