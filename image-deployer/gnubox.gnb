@@ -26,7 +26,9 @@
     "libwayland-egl1",
     "libgbm1",
     "libgtk-3-0",
-    "nano"
+    "nano",
+    "build-essential",
+    "python3"
   ],
   "debian_variant": "minbase",
   "debian_suite": "trixie",
