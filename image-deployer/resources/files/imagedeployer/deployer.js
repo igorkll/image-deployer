@@ -136,7 +136,7 @@ deploy.addEventListener("click", event => {
     const imagefile = selectedImage.value
     const disk = selectedDisk.value
     setProgress(1)
-    deployImage(imagefile, "/home/bananapen/Документы/ttt", setProgress, showMessage)
+    deployImage(imagefile, disk, setProgress, showMessage)
 })
 
 messageClose.addEventListener("click", event => {
