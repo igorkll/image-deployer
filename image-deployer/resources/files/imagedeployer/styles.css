@@ -141,6 +141,12 @@ main {
     border: thick double #cec432;
 }
 
+html.lock-controls .deployer-button {
+    pointer-events: none;
+    border: thick double #aaaaaa;
+    background-color: #7a7a7a;
+}
+
 .progress {
     height: 40px;
     background-color: #015ebb;

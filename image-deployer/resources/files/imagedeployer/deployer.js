@@ -58,7 +58,7 @@ async function listDisks() {
 
     drives.forEach(d => {
         const isRoot = d.mountpoints.some(m => m.path == "/")
-        
+
         if (!d.isVirtual && !isRoot) {
             names.push(d.description);
             paths.push(d.device);
@@ -70,6 +70,11 @@ async function listDisks() {
 
 function setProgress(value) {
     progress.style.width = value + '%'
+    if (value != 0) {
+        document.documentElement.classList.add("lock-controls")
+    } else {
+        document.documentElement.classList.remove("lock-controls")
+    }
 }
 
 refreshImagesList()
