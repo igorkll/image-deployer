@@ -57,7 +57,9 @@ async function listDisks() {
     const paths = [];
 
     drives.forEach(d => {
-        if (!d.isVirtual) {
+        const isRoot = d.mountpoints.some(m => m.path == "/")
+        
+        if (!d.isVirtual && !isRoot) {
             names.push(d.description);
             paths.push(d.device);
         }
