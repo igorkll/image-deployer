@@ -68,7 +68,7 @@ main {
     background-color: #c7c7c7;
     border: thick double #32a1ce;
 
-    display: flex;
+    display: none;
     flex-direction: column;
     justify-content: center;
     align-items: center;

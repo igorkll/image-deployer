@@ -2,7 +2,7 @@
 
 const fs = require('fs')
 const path = require('path')
-const { execSync } = require('child_process')
+const { execSync, spawn } = require('child_process')
 
 const globalNodeModules = execSync('npm root -g').toString().trim()
 
@@ -18,6 +18,7 @@ let deploy = document.getElementById("deploy")
 let progress = document.getElementById("progress")
 let message = document.getElementById("message")
 let messageClose = document.getElementById("message-close")
+let messageText = document.getElementById("message-text")
 
 function setSelectList(selectObject, options, values) {
     selectObject.innerHTML = ""
@@ -82,7 +83,7 @@ function setProgress(value) {
 refreshImagesList()
 refreshDisksList()
 
-function deployImage(imagePath, devicePath, onProgress) {
+function deployImage(imagePath, devicePath, onProgress, onError) {
     const totalSize = fs.statSync(imagePath).size;
 
     const dd = spawn("dd", [
@@ -105,22 +106,25 @@ function deployImage(imagePath, devicePath, onProgress) {
     });
 
     dd.on("close", code => {
+        let err = "dd failed with code: " + code
         if (code !== 0) {
-            console.error("dd failed with code", code);
+            console.log(err)
+            onError(err)
         }
 
-        onProgress(0);
+        onProgress(0)
     });
+}
+
+function showMessage(msgtext) {
+    messageText.innerText = msgtext
+    message.style.display = 'flex'
 }
 
 deploy.addEventListener("click", event => {
     const imagefile = selectedImage.value
     const disk = selectedDisk.value
-    deployImage(imagefile, disk, value => {
-        setProgress(value)
-    }, message => {
-        
-    })
+    deployImage(imagefile, disk, setProgress, showMessage)
 })
 
 messageClose.addEventListener("click", event => {
