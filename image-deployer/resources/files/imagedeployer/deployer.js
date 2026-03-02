@@ -44,7 +44,10 @@ function refreshImagesList() {
 }
 
 function refreshDisksList() {
-    setSelectList(selectedDisk, ["asd 1", "asd 2"], ["asd 1", "asd 2"])
+    listDisks().then((drives) => {
+        setSelectList(selectedDisk, drives[0], drives[1])
+    });
+    
 }
 
 async function listDisks() {
@@ -54,13 +57,13 @@ async function listDisks() {
     const paths = [];
 
     drives.forEach(d => {
-        if (!d.isVirtual && !d.isSystem) {
+        if (!d.isVirtual) {
             names.push(d.description);
             paths.push(d.device);
         }
     });
 
-    return { names, paths };
+    return [ names, paths ];
 }
 
 function setProgress(value) {

@@ -117,7 +117,7 @@ main {
 
     height: 80px;
 
-    font-size: 40px;
+    font-size: 20px;
 
     border: thick double #32a1ce;
     text-align: center;
@@ -125,6 +125,10 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.font-40 {
+    font-size: 40px;
 }
 
 @media (hover: hover) and (pointer: fine) {
