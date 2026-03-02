@@ -80,7 +80,13 @@ main {
     flex: 1;
 
     color: #000000;
-    font-size: 20px;
+    font-size: 30px;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 .titlebar {
