@@ -80,16 +80,43 @@ function setProgress(value) {
 refreshImagesList()
 refreshDisksList()
 
+function deployImage(imagePath, devicePath, onProgress) {
+    const totalSize = fs.statSync(imagePath).size;
+
+    const dd = spawn("dd", [
+        `if=${imagePath}`,
+        `of=${devicePath}`,
+        "bs=4M",
+        "status=progress",
+        "conv=fsync"
+    ]);
+
+    dd.stderr.on("data", data => {
+        const str = data.toString();
+
+        const match = str.match(/(\d+)\s+bytes/);
+        if (match) {
+            const written = parseInt(match[1], 10);
+            const progress = Math.min(written / totalSize, 1);
+            onProgress(progress);
+        }
+    });
+
+    dd.on("close", code => {
+        if (code !== 0) {
+            console.error("dd failed with code", code);
+        }
+
+        onProgress(0);
+    });
+}
+
 deploy.addEventListener("click", event => {
     const imagefile = selectedImage.value
     const disk = selectedDisk.value
-    console.log(imagefile);
-    console.log(disk);
-    listDisks().then((drives) => {
-        console.log(drives);
-    });
-
-    setProgress(25)
+    deployImage(imagefile, disk, value => {
+        setProgress(value)
+    })
 })
 
 }
