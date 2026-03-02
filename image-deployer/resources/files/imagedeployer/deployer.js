@@ -109,16 +109,18 @@ function deployImage(imagePath, devicePath, onProgress, onError) {
         let err = "dd failed with code: " + code
         if (code !== 0) {
             console.log(err)
+            onProgress(0)
             onError(err)
+        } else {
+            onProgress(0)
         }
-
-        onProgress(0)
     });
 }
 
 function showMessage(msgtext) {
     messageText.innerText = msgtext
     message.style.display = 'flex'
+    document.documentElement.classList.add("lock-controls")
 }
 
 deploy.addEventListener("click", event => {
@@ -129,6 +131,7 @@ deploy.addEventListener("click", event => {
 
 messageClose.addEventListener("click", event => {
     message.style.display = 'none';
+    document.documentElement.classList.remove("lock-controls")
 })
 
 }

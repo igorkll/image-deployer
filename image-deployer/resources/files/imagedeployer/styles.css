@@ -184,6 +184,20 @@ main {
     justify-content: center;
 }
 
+.button-style {
+    all: unset;
+    cursor: pointer;
+
+    background-color: #ffffff;
+
+    font-size: 20px;
+
+    border: thick double #32a1ce;
+    text-align: center;
+
+    padding: 10px;
+}
+
 .font-40 {
     font-size: 40px;
 }
@@ -192,9 +206,17 @@ main {
     .deployer-button:hover {
         border: thick double #32ce4c;
     }
+
+    .button-style:hover {
+        border: thick double #32ce4c;
+    }
 }
 
 .deployer-button:active {
+    border: thick double #cec432;
+}
+
+.button-style:active {
     border: thick double #cec432;
 }
 
