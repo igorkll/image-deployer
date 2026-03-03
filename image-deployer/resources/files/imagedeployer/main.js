@@ -1,7 +1,7 @@
 const { app, BrowserWindow, globalShortcut, ipcMain } = require('electron')
 const path = require('path')
 
-const debug = false
+const debug = true
 
 function createWindow () {
     const win = new BrowserWindow({

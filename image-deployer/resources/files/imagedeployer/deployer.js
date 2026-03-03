@@ -10,8 +10,6 @@ function globalRequire(name) {
     return require(path.join(globalNodeModules, name))
 }
 
-const drivelist = globalRequire('drivelist')
-
 let selectedImage = document.getElementById("selectedImage")
 let selectedDisk = document.getElementById("selectedDisk")
 let deploy = document.getElementById("deploy")
@@ -25,7 +23,6 @@ function setSelectList(selectObject, options, values) {
 
     options.forEach((item, index) => {
         const option = document.createElement("option")
-        console.log(values)
         option.value = values[index]
         option.textContent = item
         selectObject.appendChild(option)
@@ -39,8 +36,12 @@ function refreshImagesList() {
     const paths = []
 
     for (const name of files) {
-        names.push(path.basename(name, path.extname(name)))
-        paths.push(path.join(dir, name))
+        const fullpath = path.join(dir, name)
+        const stats = fs.statSync(fullpath)
+        if (stats.isFile()) {
+            names.push(path.basename(name, path.extname(name)))
+            paths.push(fullpath)
+        }
     }
 
     setSelectList(selectedImage, names, paths)
@@ -54,21 +55,64 @@ function refreshDisksList() {
 }
 
 async function listDisks() {
-    const drives = await drivelist.list()
+    const data = await new Promise((resolve, reject) => {
+        const proc = spawn('lsblk', [
+            '-J',
+            '-o', 'NAME,TYPE,MOUNTPOINT,MODEL'
+        ])
+
+        let out = ''
+        let err = ''
+
+        proc.stdout.on('data', d => out += d)
+        proc.stderr.on('data', d => err += d)
+
+        proc.on('close', code => {
+            if (code !== 0) {
+                return reject(new Error(err))
+            }
+
+            try {
+                resolve(JSON.parse(out))
+            } catch (e) {
+                reject(e)
+            }
+        })
+    })
 
     const names = []
     const paths = []
 
-    drives.forEach(d => {
-        const isRoot = d.mountpoints.some(m => m.path == "/")
+    function walk(devices, parentIsRoot = false) {
+        for (const d of devices) {
+            const mount = d.mountpoint
 
-        if (!d.isVirtual && !isRoot) {
-            names.push(d.description)
-            paths.push(d.device)
+            let isRoot = mount === '/'
+            if (d.children) {
+                for (const child of d.children) {
+                    if (child.mountpoint === '/') {
+                        isRoot = true
+                        break
+                    }
+                }
+            }
+
+            const isVirtual = d.name.startsWith('loop') || d.name.startsWith('ram')
+
+            if (d.type === 'disk' && !isVirtual && !isRoot) {
+                names.push(d.model || d.name)
+                paths.push('/dev/' + d.name)
+            }
+
+            if (d.children) {
+                walk(d.children, isRoot)
+            }
         }
-    })
+    }
 
-    return [ names, paths ]
+    walk(data.blockdevices)
+
+    return [names, paths]
 }
 
 function setProgress(value) {
@@ -104,7 +148,6 @@ function deployImage(imagePath, devicePath, onProgress, onStatus) {
         const match = str.match(/(\d+)\s+bytes/)
 
         if (match) {
-            console.log(match)
             const written = parseInt(match[1], 10)
             const progress = Math.min(written / totalSize, 1)
             let value = progress * 100
@@ -116,7 +159,6 @@ function deployImage(imagePath, devicePath, onProgress, onStatus) {
     dd.on("close", code => {
         if (code !== 0) {
             let err = "dd failed with code: " + code
-            console.log(err)
             onProgress(0)
             onStatus(err)
         } else {
@@ -135,6 +177,14 @@ function showMessage(msgtext) {
 deploy.addEventListener("click", event => {
     const imagefile = selectedImage.value
     const disk = selectedDisk.value
+    if (!imagefile) {
+        showMessage("The image is not selected")
+        return
+    }
+    if (!disk) {
+        showMessage("The disk is not selected")
+        return
+    }
     setProgress(1)
     deployImage(imagefile, disk, setProgress, showMessage)
 })
