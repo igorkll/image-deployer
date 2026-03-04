@@ -4,12 +4,6 @@ const fs = require('fs')
 const path = require('path')
 const { execSync, spawn } = require('child_process')
 
-const globalNodeModules = execSync('npm root -g').toString().trim()
-
-function globalRequire(name) {
-    return require(path.join(globalNodeModules, name))
-}
-
 let selectedImage = document.getElementById("selectedImage")
 let selectedDisk = document.getElementById("selectedDisk")
 let deploy = document.getElementById("deploy")
