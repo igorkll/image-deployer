@@ -17,10 +17,15 @@
     );
     background-size: 200% auto;
     animation: shine 10s linear infinite;
-  }
+}
 
 .fancytext {
     color: transparent;
     -webkit-background-clip: text;
     background-clip: text;
+}
+
+.fancybox {
+    background-color: hsla(0, 0%, 100%, 0.62);
+    backdrop-filter: blur(10px);
 }

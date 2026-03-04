@@ -194,4 +194,16 @@ messageClose.addEventListener("click", event => {
     document.documentElement.classList.remove("lock-controls")
 })
 
+document.getElementById("button_terminal").addEventListener("click", event => {
+    execSync("weston-terminal")
+})
+
+document.getElementById("button_reboot").addEventListener("click", event => {
+    execSync("shutdown --no-wall -r now")
+})
+
+document.getElementById("button_poweroff").addEventListener("click", event => {
+    execSync("shutdown --no-wall now")
+})
+
 }
