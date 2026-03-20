@@ -1,3 +1,2 @@
-reboot - https://www.flaticon.com/ru/free-icon/server-reload_15544418
-poweroff - https://www.flaticon.com/ru/free-icon/off_6755166
-terminal - https://www.flaticon.com/ru/free-icon/terminal_7560719
+reboot - https://www.flaticon.com/ru/free-icon/restart_10264428
+poweroff - https://www.flaticon.com/ru/free-icon/power-button-off_25706

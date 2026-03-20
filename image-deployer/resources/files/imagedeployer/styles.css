@@ -123,6 +123,19 @@ main {
 .titlebutton {
     all: unset;
     cursor: pointer;
+    background: #7c7c7c;
+    padding: 8px;
+    border: thick double #b3b3b3;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .titlebutton:hover {
+        background: #669d9d;
+    }
+}
+
+.titlebutton:active {
+    background: #4ac4c4;
 }
 
 .titleimg {
