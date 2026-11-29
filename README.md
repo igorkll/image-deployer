@@ -1,6 +1,7 @@
 # image-deployer
 ## universal raw image installer for x86
 ![preview](https://raw.githubusercontent.com/igorkll/image-deployer/refs/heads/main/preview.png)  
+![preview](https://raw.githubusercontent.com/igorkll/image-deployer/refs/heads/main/preview2.png)  
 This is a simple image installer  
 it starts from a USB flash drive and works in both BIOS and UEFI  
 running from dvd and on 32-bit machines is not supported!  
